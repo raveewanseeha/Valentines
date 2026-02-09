@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Steps of Our Love 💖</title>
+    <style>
+        :root { --pink: #ff4d6d; --soft-pink: #fff0f3; --text: #590d22; }
+        body { margin: 0; font-family: 'Tahoma', sans-serif; background-color: #ffeef8; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; overflow-x: hidden; }
+        #game-container { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 90%; max-width: 400px; text-align: center; margin-bottom: 20px; z-index: 10; }
+        .screen { display: none; animation: fadeIn 0.4s; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        button { background: var(--pink); color: white; border: none; padding: 12px 20px; border-radius: 25px; cursor: pointer; font-size: 16px; margin: 8px; transition: 0.3s; width: 85%; font-weight: bold; }
+        button:hover { transform: scale(1.05); filter: brightness(1.1); }
+        input { padding: 10px; border-radius: 10px; border: 1px solid #ddd; width: 80%; text-align: center; font-size: 16px; margin: 10px 0; }
+        h2 { color: var(--pink); font-size: 22px; margin-bottom: 15px; }
+        p { color: var(--text); font-size: 14px; line-height: 1.6; }
+        .progress { font-size: 12px; color: #aaa; margin-bottom: 10px; display: none; }
+        .spotify-player { width: 90%; max-width: 400px; border-radius: 12px; overflow: hidden; height: 0; opacity: 0; transition: 1s; }
+        .show-spotify { height: 152px; opacity: 1; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <div id="lv0" class="screen active">
+        <div style="font-size: 60px; margin-bottom: 10px;">🎁</div>
+        <h2>ส่งถึง... พี่จ๋อมแจ๋ม</h2>
+        <p>เค้ามีอะไรจะให้คุณดูด้วยแหละ <br>พร้อมที่จะเปิดหรือยังคะ?</p>
+        <button onclick="unlockMusic()">เปิดกล่องของขวัญวาเลนไทน์ ✨</button>
+    </div>
+
+    <div class="progress" id="progress-bar">Level 1 / 10</div>
+
+    <div id="lv1" class="screen">
+        <h2>Level 1: จุดเริ่มต้น</h2>
+        <p>ความรักของเราเริ่มต้นที่เดือนอะไร? (ชื่อภาษาไทย)</p>
+        <input type="text" id="ans1" placeholder="เช่น มกราคม">
+        <button onclick="checkLv1()">ตอบ</button>
+    </div>
+
+    <div id="lv2" class="screen">
+        <h2>Level 2: จำได้ไหม?</h2>
+        <p>จำลำดับอิโมจินี้: 🧸 🍎 🎀</p>
+        <button onclick="startLv2()">จำได้แล้ว!</button>
+    </div>
+    <div id="lv2-play" class="screen">
+        <h2>เลือกตามลำดับ!</h2>
+        <div id="lv2-btns">
+            <button onclick="checkLv2('🍎')">🍎</button>
+            <button onclick="checkLv2('🧸')">🧸</button>
+            <button onclick="checkLv2('🎀')">🎀</button>
+        </div>
+    </div>
+
+    <div id="lv3" class="screen">
+        <h2>Level 3: หาหัวใจที่ต่างไป</h2>
+        <p>หาหัวใจที่มีสีต่างจากพวก</p>
+        <div style="font-size: 25px; cursor: pointer;">
+            <span onclick="alert('ผิดจ้า')">💖</span><span onclick="alert('ผิดจ้า')">💖</span><span onclick="alert('ผิดจ้า')">💖</span><br>
+            <span onclick="alert('ผิดจ้า')">💖</span><span onclick="nextLevel(4)" style="color: #ff758f;">💖</span><span onclick="alert('ผิดจ้า')">💖</span><br>
+            <span onclick="alert('ผิดจ้า')">💖</span><span onclick="alert('ผิดจ้า')">💖</span><span onclick="alert('ผิดจ้า')">💖</span>
+        </div>
+    </div>
+
+    <div id="lv4" class="screen">
+        <h2>Level 4: ตัวเลขของเรา</h2>
+        <p>วันเกิดของเราทั้งคู่ <br>เรา + กันจะได้เท่าไหร่?</p>
+        <input type="number" id="ans4">
+        <button onclick="checkLv4()">ตกลง</button>
+    </div>
+
+    <div id="lv5" class="screen">
+        <h2>Level 5: เรียงคำบอกรักของเรา</h2>
+        <p>เรียงคำให้ถูกต้อง (ใบ้: ชื่อพันธุ์น้องหมา)</p>
+        <div id="lv5-input" style="font-weight: bold; font-size: 22px; letter-spacing: 2px; color: var(--pink); margin-bottom: 10px;">_________</div>
+        <div id="lv5-btns">
+            <button style="width: 45px; padding: 10px 5px;" onclick="addLv5('A')">A</button>
+            <button style="width: 45px; padding: 10px 5px;" onclick="addLv5('D')">D</button>
+            <button style="width: 45px; padding: 10px 5px;" onclick="addLv5('S')">S</button>
+            <button style="width: 45px; padding: 10px 5px;" onclick="addLv5('C')">C</button>
+            <button style="width: 45px; padding: 10px 5px;" onclick="addLv5('U')">U</button>
+            <button style="width: 45px; padding: 10px 5px;" onclick="addLv5('N')">N</button>
+            <button style="width: 45px; padding: 10px 5px;" onclick="addLv5('H')">H</button>
+
+        </div>
+        <button onclick="resetLv5()" style="background:#ccc; width: 50%;">ล้างใหม่</button>
+    </div>
+
+    <div id="lv6" class="screen">
+        <h2>Level 6: ไปเที่ยวไหนดีคะ?</h2>
+        <p>เลือกที่ที่เค้าอยากไปที่สุด</p>
+        <button onclick="alert('ไม่ใช่จ้า ออกจากบ้านกันบ้าง5555')">นอนอยู่บ้าน</button>
+        <button onclick="nextLevel(7)">ไปเที่ยวกับคุณ</button>
+        <button onclick="alert('ก็เกือบจะถูกนะ')">ไปหาของกิน</button>
+    </div>
+
+    <div id="lv7" class="screen">
+        <h2>Level 7: เดินทางหาหัวใจ</h2>
+        <p>จิ้มปุ่มเพื่อเคลื่อนที่ไปหา ❤️</p>
+        <div style="font-size: 20px; margin: 15px 0;">👦 ...... 🚩 ...... ❤️</div>
+        <button onclick="nextLevel(8)">กดเพื่อเติมฟามรัก 🚩</button>
+    </div>
+
+    <div id="lv8" class="screen">
+        <h2>Level 8: รหัสผ่านคือ?</h2>
+        <p>รหัสคือ "วันแรกที่เราได้คุยกัน" (วว ดด)</p>
+        <input type="text" id="ans8" placeholder="เช่น 0101">
+        <button onclick="checkLv8()">ปลดล็อก</button>
+    </div>
+
+    <div id="lv9" class="screen">
+        <h2>Level 9: ส่งจุ๊บ!</h2>
+        <p>กดปุ่มจุ๊บจนกว่าเค้าจะพอใจค่ะ!</p>
+        <button id="kiss-btn" onclick="kissMe()">💋 จุ๊บ! (0)</button>
+    </div>
+
+    <div id="lv10" class="screen">
+        <h2>Level 10: ด่านสุดท้าย</h2>
+        <p>คุณจะอดทนเพื่อรอวันที่เราได้อยู่ด้วยกันทุกๆวันใช่มั้ยคะ?</p>
+        <button onclick="nextLevel('end')">ใช่ที่สุดค่ะ ❤️</button>
+        <button onmouseover="moveButton(this)" style="position: relative;">ไม่ใช่คงเศร้าน่าดูค่ะ</button>
+    </div>
+
+    <div id="screen-end" class="screen">
+        <h1 style="color: var(--pink);">You Win My Heart!</h1>
+        <p>พลอยรักพี่จ๋อมแจ๋มมากนะคะ สุขสันต์วันวาเลนไทน์ค่ะ</p>
+        <p>หวังว่าจะทำให้วาเลนไทน์นี้มีความหมายสำหรับคุณนะคะ อยู่เล่นสนุกด้วยกันไปนานๆ นะคะ แล้วเจอกันใหม่เร็วๆนี้ค่ะ รัก และคิดถึงเสมอค่ะ</p>
+        <div style="font-size: 50px; margin: 15px 0;">🏆💖👰</div>
+    </div>
+</div>
+
+<div class="spotify-player" id="player-container">
+    <iframe id="spotify-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/7uQovdsLvhaqkAxNllY6GM?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+</div>
+
+<script>
+    let currentLv = 0;
+    let lv2Order = [];
+    let lv5Word = "";
+    let kisses = 0;
+
+    function unlockMusic() {
+        const iframe = document.getElementById('spotify-iframe');
+        const player = document.getElementById('player-container');
+        
+        // เทคนิคการเล่นเพลงอัตโนมัติบนมือถือต้องอาศัยการคลิกปุ่มก่อน
+        if(!iframe.src.includes("autoplay=1")) {
+            iframe.src += "&autoplay=1";
+        }
+        
+        player.classList.add('show-spotify');
+        document.getElementById('progress-bar').style.display = 'block';
+        nextLevel(1);
+    }
+
+    function nextLevel(lv) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        if(lv === 'end') {
+            document.getElementById('screen-end').classList.add('active');
+            document.getElementById('progress-bar').style.display = 'none';
+        } else {
+            document.getElementById('lv' + lv).classList.add('active');
+            if(lv > 0) document.getElementById('progress-bar').innerText = `Level ${lv} / 10`;
+            currentLv = lv;
+        }
+    }
+
+    function checkLv1() {
+        const val = document.getElementById('ans1').value;
+        if(val.includes("พฤศจิกายน")) nextLevel(2);
+        else alert("ลองทายใหม่ดูนะ (ใบ้: เดือนที่เค้าไดเรคคุณไป)");
+    }
+
+    function startLv2() {
+        document.getElementById('lv2').classList.remove('active');
+        document.getElementById('lv2-play').classList.add('active');
+    }
+
+    function checkLv2(emoji) {
+        lv2Order.push(emoji);
+        if(lv2Order.length === 3) {
+            if(lv2Order.join('') === '🧸🍎🎀') nextLevel(3);
+            else { alert("จำผิดแล้ว! ลองใหม่นะ"); lv2Order = []; nextLevel(2); }
+        }
+    }
+
+    function checkLv4() {
+        if(document.getElementById('ans4').value == "17") nextLevel(5);
+        else alert("บวกใหม่ซิ๊ ลองเช็คเลขวันเกิดดูดีๆ");
+    }
+
+    function addLv5(l) {
+        lv5Word += l;
+        document.getElementById('lv5-input').innerText = lv5Word;
+        if(lv5Word === "DACHSHUND") setTimeout(() => nextLevel(6), 500);
+        else if(lv5Word.length >= 9) { alert("เรียงผิด! ลองใหม่นะ"); resetLv5(); }
+    }
+
+    function resetLv5() { lv5Word = ""; document.getElementById('lv5-input').innerText = "_________"; }
+
+    function checkLv8() {
+        if(document.getElementById('ans8').value === "2911") nextLevel(9);
+        else alert("รหัสไม่ถูกนะ ลองนึกถึงวันแรกที่คุยกันดู");
+    }
+
+    function kissMe() {
+        kisses++;
+        document.getElementById('kiss-btn').innerText = `💋 จุ๊บ! (${kisses})`;
+        if(kisses >= 10) nextLevel(10);
+    }
+
+    function moveButton(btn) {
+        const x = Math.random() * (window.innerWidth - btn.clientWidth - 50);
+        const y = Math.random() * 50;
+        btn.style.left = x + 'px';
+        btn.style.top = y + 'px';
+    }
+</script>
+</body>
+</html>
